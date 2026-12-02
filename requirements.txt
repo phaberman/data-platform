@@ -4,3 +4,5 @@ dagster-postgres
 dagster-dbt
 dbt-postgres
 requests
+dlt[postgres]
+dagster-dlt
