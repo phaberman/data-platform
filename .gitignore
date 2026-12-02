@@ -1,0 +1,7 @@
+.env
+*.pyc
+__pycache__/
+.venv/
+dagster_home/*
+!dagster_home/dagster.yaml
+pgdata/

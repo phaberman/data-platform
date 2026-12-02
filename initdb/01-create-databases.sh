@@ -1,0 +1,10 @@
+#!/bin/bash
+set -e
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname postgres <<SQL
+CREATE ROLE dagster LOGIN PASSWORD '${DAGSTER_DB_PASSWORD}';
+CREATE DATABASE dagster OWNER dagster;
+CREATE ROLE metabase LOGIN PASSWORD '${METABASE_DB_PASSWORD}';
+CREATE DATABASE metabase OWNER metabase;
+CREATE ROLE warehouse LOGIN PASSWORD '${WAREHOUSE_DB_PASSWORD}';
+CREATE DATABASE warehouse OWNER warehouse;
+SQL

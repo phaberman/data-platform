@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: postgres
+    restart: unless-stopped
+    mem_limit: 1g
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD}
+      DAGSTER_DB_PASSWORD: ${DAGSTER_DB_PASSWORD}
+      METABASE_DB_PASSWORD: ${METABASE_DB_PASSWORD}
+      WAREHOUSE_DB_PASSWORD: ${WAREHOUSE_DB_PASSWORD}
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  dagster-webserver:
+    build: .
+    image: dagster-platform
+    container_name: dagster-webserver
+    restart: unless-stopped
+    mem_limit: 1g
+    command: dagster-webserver -h 0.0.0.0 -p 3000 -w workspace.yaml
+    environment:
+      DAGSTER_DB_PASSWORD: ${DAGSTER_DB_PASSWORD}
+    volumes:
+      - .:/opt/dagster/app
+      - ./dagster_home:/opt/dagster/dagster_home
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  dagster-daemon:
+    build: .
+    image: dagster-platform
+    container_name: dagster-daemon
+    restart: unless-stopped
+    mem_limit: 1g
+    command: dagster-daemon run -w workspace.yaml
+    environment:
+      DAGSTER_DB_PASSWORD: ${DAGSTER_DB_PASSWORD}
+    volumes:
+      - .:/opt/dagster/app
+      - ./dagster_home:/opt/dagster/dagster_home
+    depends_on:
+      postgres:
+        condition: service_healthy

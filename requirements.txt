@@ -1,0 +1,6 @@
+dagster
+dagster-webserver
+dagster-postgres
+dagster-dbt
+dbt-postgres
+requests
