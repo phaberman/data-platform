@@ -45,3 +45,8 @@ def daily_weather(past_days: int = 7, forecast_days: int = 7):
             for var in DAILY_VARS:
                 row[var] = daily[var][i]
             yield row
+
+@dlt.source(name="open_meteo")
+def weather_source():
+    """All Open-Meteo resources. Just daily weather for now."""
+    return daily_weather
