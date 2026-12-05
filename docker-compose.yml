@@ -31,7 +31,6 @@ services:
     environment:
       DAGSTER_DB_PASSWORD: ${DAGSTER_DB_PASSWORD}
       WAREHOUSE_DB_PASSWORD: ${WAREHOUSE_DB_PASSWORD}
-      DAGSTER_DBT_PARSE_PROJECT_ON_LOAD: "1"
     volumes:
       - .:/opt/dagster/app
       - ./dagster_home:/opt/dagster/dagster_home
@@ -52,7 +51,6 @@ services:
     environment:
       DAGSTER_DB_PASSWORD: ${DAGSTER_DB_PASSWORD}
       WAREHOUSE_DB_PASSWORD: ${WAREHOUSE_DB_PASSWORD}
-      DAGSTER_DBT_PARSE_PROJECT_ON_LOAD: "1"
     volumes:
       - .:/opt/dagster/app
       - ./dagster_home:/opt/dagster/dagster_home
