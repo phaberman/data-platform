@@ -1,8 +1,11 @@
-dagster
-dagster-webserver
-dagster-postgres
-dagster-dbt
-dbt-postgres
-requests
-dlt[postgres]
-dagster-dlt
+# Pinned 2026-12-07. To upgrade: change a version here, rebuild, and run
+# weather_daily_job by hand before the next nightly run.
+dagster==1.13.31
+dagster-webserver==1.13.31
+dagster-postgres==0.29.31
+dagster-dbt==0.29.31
+dagster-dlt==0.29.31
+dbt-core==1.12.8
+dbt-postgres==1.11.0
+dlt[postgres]==1.32.0
+requests==2.34.2
