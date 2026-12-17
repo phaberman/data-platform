@@ -5,6 +5,7 @@ dagster-webserver==1.13.31
 dagster-postgres==0.29.31
 dagster-dbt==0.29.31
 dagster-dlt==0.29.31
+# dbt-core and dbt-postgres MUST MATCH dbt-platform/requirements-ci.txt (used by CI).
 dbt-core==1.12.8
 dbt-postgres==1.11.0
 dlt[postgres]==1.32.0
